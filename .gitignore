@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-test/
+coverage/
+*.log
+*.db
+*.db-shm
+*.db-wal
+.env
+.DS_Store

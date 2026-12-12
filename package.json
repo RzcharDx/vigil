@@ -1,0 +1,53 @@
+{
+  "bin": {
+    "vigil": "dist/cli/index.js"
+  },
+  "description": "Vigil \u2014 self-hosted LLM observability and evaluation",
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sdk": {
+      "types": "./dist/sdk/index.d.ts",
+      "default": "./dist/sdk/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "vigil-llm-observability",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json --noEmit",
+    "dev": "npm run build && node dist/cli/index.js serve",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests",
+    "lint": "eslint src tests",
+    "seed": "npm run build && node dist/cli/index.js seed",
+    "start": "npm run build && node dist/cli/index.js serve",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}
